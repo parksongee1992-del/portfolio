@@ -27,7 +27,7 @@
     const show = n => {
       b = n; t = 0; moved = clicked = false;
       root.querySelectorAll('[data-from],[data-to]').forEach(e => e.classList.toggle('off', n < +(e.dataset.from || 0) || n > +(e.dataset.to || LAST)));
-      root.querySelectorAll('[data-on]').forEach(e => e.classList.toggle('hit', n >= +e.dataset.on && n <= +(e.dataset.until || LAST)));
+      slide.querySelectorAll('[data-on]').forEach(e => e.classList.toggle('hit', n >= +e.dataset.on && n <= +(e.dataset.until || LAST)));
       slide.querySelectorAll('.dstep').forEach((e, i) => e.classList.toggle('off', i !== BEATS[n][0]));
       root.style.setProperty('--ok', (BEATS[n][4] || 0) + '%');
       root.style.setProperty('--ng', (BEATS[n][5] || 0) + '%');

@@ -11,7 +11,7 @@
     const b = document.createElement('button');
     b.className = 'thumb';
     b.innerHTML = '<div class="mini"></div><div class="cap"><i>' + String(i + 1).padStart(2, '0') + '</i>' + '<span class="t"></span></div>';
-    const c = s.cloneNode(true);
+    const c = s.cloneNode(true); c.inert = true;
     c.classList.add('on');
     c.removeAttribute('id');
     b.firstChild.appendChild(c);
