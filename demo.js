@@ -1,0 +1,71 @@
+// 기능 데모: 커서가 움직이며 화면을 단계별로 보여 준다
+(() => {
+  document.querySelectorAll('#deck .demo').forEach(root => {
+    const slide = root.closest('.slide'), app = root.querySelector('.dapp'), cursor = root.querySelector('.dcur');
+    // [단계, 머무는 시간(ms), 커서가 갈 곳, 누르기, 진행률(통과, 실패)]
+    const BEATS = [
+      [0, 1900, '.t-up', 1, 0, 0], [0, 1700, null, 0, 0, 0], [0, 2500, '.t-gen', 1, 0, 0],
+      [1, 3000, null, 0, 0, 0],
+      [2, 1600, '.t-assign', 1, 0, 0], [2, 3000, '.t-r5', 1, 0, 0], [2, 1800, null, 0, 0, 0],
+      [3, 1500, '.t-res', 1, 0, 0], [3, 1500, '.t-pass', 1, 0, 0], [3, 900, null, 0, 20, 0], [3, 1200, null, 0, 80, 0], [3, 2300, '.t-tab', 1, 80, 20],
+      [4, 3400, '.t-re', 1, 80, 20], [4, 5000, null, 0, 100, 0]
+    ];
+    const LAST = BEATS.length - 1, segs = [...slide.querySelectorAll('.dseg')], playBtn = slide.querySelector('.dplay');
+    const reduce = matchMedia('(prefers-reduced-motion:reduce)');
+    let b = LAST, t = 0, playing = false, moved = false, clicked = false, timer = null, prev = 0;
+
+    const show = n => {
+      b = n; t = 0; moved = clicked = false;
+      root.querySelectorAll('[data-from],[data-to]').forEach(e => e.classList.toggle('off', n < +(e.dataset.from || 0) || n > +(e.dataset.to || LAST)));
+      root.querySelectorAll('[data-on]').forEach(e => e.classList.toggle('hit', n >= +e.dataset.on && n <= +(e.dataset.until || LAST)));
+      slide.querySelectorAll('.dstep').forEach((e, i) => e.classList.toggle('off', i !== BEATS[n][0]));
+      root.style.setProperty('--ok', BEATS[n][4] + '%');
+      root.style.setProperty('--ng', BEATS[n][5] + '%');
+      paint();
+    };
+    const paint = () => segs.forEach((s, i) => {
+      const own = BEATS.map((x, j) => [x, j]).filter(([x]) => x[0] === i), sum = own.reduce((a, [x]) => a + x[1], 0);
+      const done = own.reduce((a, [x, j]) => a + (j < b ? x[1] : j === b ? Math.min(t, x[1]) : 0), 0);
+      s.firstElementChild.style.transform = 'scaleX(' + done / sum + ')';
+      s.setAttribute('aria-current', BEATS[b][0] === i ? 'step' : 'false');
+    });
+    const aim = sel => {
+      const el = app.querySelector(sel); if (!el) return;
+      const a = app.getBoundingClientRect(), r = el.getBoundingClientRect(), k = a.width / app.offsetWidth || 1;
+      cursor.style.transform = 'translate(' + ((r.left - a.left + r.width * .6) / k) + 'px,' + ((r.top - a.top + r.height * .55) / k) + 'px)';
+    };
+    const tick = () => {
+      const now = performance.now(), d = Math.min(200, now - prev); prev = now;
+      if (document.body.classList.contains('grid')) return;
+      t += d;
+      const [, dur, sel, click] = BEATS[b];
+      if (sel && !moved && t > dur - 1250) { moved = true; aim(sel); }
+      if (click && !clicked && t > dur - 300) {
+        clicked = true; cursor.classList.remove('tap'); void cursor.offsetWidth; cursor.classList.add('tap');
+        app.querySelector(sel).classList.add('press'); setTimeout(() => app.querySelectorAll('.press').forEach(e => e.classList.remove('press')), 320);
+      }
+      if (t >= dur) show(b === LAST ? 0 : b + 1); else paint();
+    };
+    const play = on => {
+      playing = on; clearInterval(timer);
+      root.classList.toggle('live', on || b !== LAST);
+      playBtn.classList.toggle('paused', !on);
+      if (on) { prev = performance.now(); timer = setInterval(tick, 40); }
+    };
+    const start = () => { cursor.style.transform = ''; show(0); play(true); };
+    const stop = () => { play(false); show(LAST); root.classList.remove('live'); };
+
+    playBtn.onclick = () => { if (playing) play(false); else if (b === LAST) start(); else play(true); };
+    slide.querySelector('.dagain').onclick = start;
+    segs.forEach((s, i) => { s.onclick = () => { show(BEATS.findIndex(x => x[0] === i)); play(true); }; });
+    slide.querySelector('.dctl').addEventListener('keydown', e => { if (e.key === ' ' || e.key === 'Enter') e.stopPropagation(); });
+
+    let on = false;
+    const sync = () => { const now = slide.classList.contains('on'); if (now === on) return; on = now; if (on && !reduce.matches) start(); else stop(); };
+    new MutationObserver(sync).observe(slide, { attributes: true, attributeFilter: ['class'] });
+    addEventListener('beforeprint', stop);
+    addEventListener('afterprint', () => { if (on && !reduce.matches) start(); });
+    root.demo = { seek: n => { play(false); root.classList.add('live'); show(n); const s = BEATS[n][2]; if (s) aim(s); }, beats: LAST + 1 };
+    stop(); sync();
+  });
+})();
