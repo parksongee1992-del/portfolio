@@ -754,22 +754,6 @@ body.en .about .lead2 p{font-size:15px}
 .appshot figcaption{display:flex;justify-content:space-between;align-items:center}
 .lap:focus-visible,.ph:focus-visible,.tab:focus-visible{outline:3px solid var(--lilac);outline-offset:4px}
 
-/* 핀덴아이 */
-.closed{display:inline-block;margin-left:12px;padding:4px 12px;border-radius:99px;background:#e4e4e2;color:#4a4d54;font-size:13px;letter-spacing:0}
-.fphones{margin:0;display:flex;gap:24px;align-items:center;padding:0 10px}
-.ph2{position:relative;display:block;padding:8px;background:#0b0b0d;border-radius:32px;box-shadow:inset 0 0 0 2px #3a3d45,0 26px 38px -14px #14171f70}
-.ph2 i{display:block;border-radius:25px;background:url(assets/findenai_mockup.webp?v=c4a0c9e3) no-repeat}
-.ph2 .f1{width:220px;height:392px;background-size:484px auto;background-position:-1.5px -318px}
-.ph2 .f2{width:220px;height:392px;background-size:468px auto;background-position:-237px -373px}
-.ph2:nth-child(2){margin-top:44px}
-.ph2:nth-child(1){margin-bottom:44px}
-.fcol{display:flex;flex-direction:column;gap:16px;min-height:0}
-.ftwo{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-.ftwo .howc p{margin-top:8px}
-.fnums{flex:1;display:grid;grid-template-columns:repeat(3,1fr);gap:16px;min-height:0}
-.fnums .tobe{min-height:0;border-radius:14px;justify-content:flex-end}
-.fnums .tobe .big{font-size:62px}
-
 /* 업무 도구 노트북 목업 */
 .wtlap{margin:0;display:flex;align-items:center;min-width:0}
 .wtlaps{margin:14px 0 0;flex:1;min-height:0;display:flex;justify-content:space-evenly;align-items:center}
@@ -781,3 +765,5 @@ body.en .about .lead2 p{font-size:15px}
 .slide:has(.wtlaps) .steps li{min-height:0}
 body.en .wtrow .wtgrid .scard>b{font-size:46px;white-space:nowrap}
 .wt2.wb{background-image:url(assets/wt1_screens.webp?v=4ec60b59);background-size:181.3% auto;background-position:.5% 86%}
+.cards4.c3.c2{grid-template-columns:1fr 1fr}
+.cards4.c2+.bar{margin-top:16px}
