@@ -1,15 +1,25 @@
 // 기능 데모: 커서가 움직이며 화면을 단계별로 보여 준다
 (() => {
-  document.querySelectorAll('#deck .demo').forEach(root => {
-    const slide = root.closest('.slide'), app = root.querySelector('.dapp'), cursor = root.querySelector('.dcur');
-    // [단계, 머무는 시간(ms), 커서가 갈 곳, 누르기, 진행률(통과, 실패)]
-    const BEATS = [
+  // [단계, 머무는 시간(ms), 커서가 갈 곳, 누르기, 진행률(통과, 실패)]
+  const DEMOS = {
+    tc: [
       [0, 1900, '.t-up', 1, 0, 0], [0, 1700, null, 0, 0, 0], [0, 2500, '.t-gen', 1, 0, 0],
       [1, 3000, null, 0, 0, 0],
       [2, 1600, '.t-assign', 1, 0, 0], [2, 3000, '.t-r5', 1, 0, 0], [2, 1800, null, 0, 0, 0],
       [3, 1500, '.t-res', 1, 0, 0], [3, 1500, '.t-pass', 1, 0, 0], [3, 900, null, 0, 20, 0], [3, 1200, null, 0, 80, 0], [3, 2300, '.t-tab', 1, 80, 20],
       [4, 3400, '.t-re', 1, 80, 20], [4, 5000, null, 0, 100, 0]
-    ];
+    ],
+    work: [
+      [0, 1900, '.w-title', 1], [0, 2900, '.w-add', 1],
+      [1, 2900, '.w-n1', 1],
+      [2, 2300, '.w-n2', 1], [2, 2600, '.w-rep', 1],
+      [3, 3800, '.w-fix', 1], [3, 2300, '.w-home', 1],
+      [4, 5000, null, 0]
+    ]
+  };
+  document.querySelectorAll('#deck .demo').forEach(root => {
+    const slide = root.closest('.slide'), app = root.querySelector('.dapp'), cursor = root.querySelector('.dcur');
+    const BEATS = DEMOS[root.dataset.demo];
     const LAST = BEATS.length - 1, segs = [...slide.querySelectorAll('.dseg')], playBtn = slide.querySelector('.dplay');
     const reduce = matchMedia('(prefers-reduced-motion:reduce)');
     let b = LAST, t = 0, playing = false, moved = false, clicked = false, timer = null, prev = 0;
@@ -19,8 +29,8 @@
       root.querySelectorAll('[data-from],[data-to]').forEach(e => e.classList.toggle('off', n < +(e.dataset.from || 0) || n > +(e.dataset.to || LAST)));
       root.querySelectorAll('[data-on]').forEach(e => e.classList.toggle('hit', n >= +e.dataset.on && n <= +(e.dataset.until || LAST)));
       slide.querySelectorAll('.dstep').forEach((e, i) => e.classList.toggle('off', i !== BEATS[n][0]));
-      root.style.setProperty('--ok', BEATS[n][4] + '%');
-      root.style.setProperty('--ng', BEATS[n][5] + '%');
+      root.style.setProperty('--ok', (BEATS[n][4] || 0) + '%');
+      root.style.setProperty('--ng', (BEATS[n][5] || 0) + '%');
       paint();
     };
     const paint = () => segs.forEach((s, i) => {
