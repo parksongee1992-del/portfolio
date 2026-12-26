@@ -28,7 +28,9 @@
   let zoom = FIT, k = 1;
   const pan = { x: 0, y: 0 };
   const st = document.getElementById('stage');
+  const isFs = () => !!document.fullscreenElement;
   const area = () => {
+    if (isFs()) return { pad: 0, w: innerWidth, h: innerHeight };
     const pad = innerWidth <= 900 ? 16 : 56;
     return { pad, w: st.clientWidth - pad * 2, h: st.clientHeight - 110 };
   };
@@ -38,7 +40,7 @@
   };
   const clampPan = () => {
     const a = area(), mx = Math.max(0, (1600 * k - a.w) / 2) + Math.max(0, (a.w - 1600 * k) / 2) * (hand ? 1 : 0),
-      my = Math.max(0, (900 * k - a.h) / 2 + 40) + Math.max(0, (a.h - 900 * k) / 2) * (hand ? 1 : 0);
+      my = Math.max(0, (900 * k - a.h) / 2 + (isFs() ? 0 : 40)) + Math.max(0, (a.h - 900 * k) / 2) * (hand ? 1 : 0);
     pan.x = Math.max(-mx, Math.min(mx, pan.x));
     pan.y = Math.max(-my, Math.min(my, pan.y));
   };
@@ -52,7 +54,7 @@
     document.getElementById('zOut').disabled = zoom <= 0;
     document.getElementById('zIn').disabled = zoom >= ZL.ko.length - 1;
   }
-  const toTop = () => { const a = area(); pan.x = 0; pan.y = Math.max(0, (900 * k - a.h) / 2 + 40); };
+  const toTop = () => { const a = area(); pan.x = 0; pan.y = Math.max(0, (900 * k - a.h) / 2 + (isFs() ? 0 : 40)); };
   function setZoom(z) {
     zoom = Math.max(0, Math.min(ZL.ko.length - 1, z));
     document.getElementById('zl').textContent = ZL[lang][zoom];
@@ -218,7 +220,10 @@
   slides.forEach((s, i) => s.addEventListener('click', () => {
     if (B.classList.contains('grid')) { B.classList.remove('grid'); document.getElementById('tGrid').classList.remove('on'); go(i); fit(); }
   }));
-  document.getElementById('tPrint').onclick = () => print();
+  // 인쇄: 늦게 불러오는 이미지까지 받은 뒤 슬라이드만 출력
+  const eager = () => Promise.all([...deck.querySelectorAll('img')].map(im => { im.loading = 'eager'; return im.decode().catch(() => {}); }));
+  document.getElementById('tPrint').onclick = () => eager().then(() => print());
+  addEventListener('load', () => setTimeout(eager, 1500));
   document.getElementById('tFull').onclick = () =>
     document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen();
 
@@ -278,7 +283,20 @@
   const hashnum = () => (parseInt(location.hash.replace(/^#(?:p|page=)?/, ''), 10) || 1) - 1;
   go(hashnum());
   addEventListener('hashchange', () => go(hashnum()));
-  document.addEventListener('fullscreenchange', fit);
+  // 전체 화면: 목차, 도구 막대 없이 슬라이드만. 클릭하면 다음 장
+  document.addEventListener('fullscreenchange', () => {
+    const on = isFs();
+    B.classList.toggle('fs', on);
+    if (on && B.classList.contains('grid')) grid(false);
+    if (on) { setHand(false, false); setZoom(FIT); }
+    pan.x = pan.y = 0;
+    fit();
+    setTimeout(fit, 300);
+  });
+  st.addEventListener('click', e => {
+    if (!isFs() || hand || B.classList.contains('grid') || e.target.closest('a,button,[data-go],.tablink')) return;
+    go(idx + 1);
+  });
   addEventListener('afterprint', fit);
   // 툴바: 마우스가 멈추면 흐리게
   const bar = document.getElementById('toolbar');

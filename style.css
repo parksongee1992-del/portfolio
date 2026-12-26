@@ -676,3 +676,96 @@ body.grid .deck{transition:none}
 .ccard li{margin-bottom:3px}
 body.en .ccard ul{font-size:13px!important}
 body:not(.en) .ccard ul{font-size:15.5px!important;line-height:1.6}
+
+/* 실제 사이트 캡처와 링크 */
+.mock.site{margin:0;display:flex;flex-direction:column;align-items:flex-end;gap:18px;position:relative;z-index:1}
+.sitelink{display:inline-flex;align-items:center;gap:8px;padding:11px 20px;border-radius:99px;background:var(--violet);color:#fff;font-size:16px;font-weight:700;text-decoration:none;white-space:nowrap}
+.sitelink:hover{background:#3f2db0}
+.sitelink small{font-size:13px;font-weight:500;color:#ffffffc8}
+.sitelink.pin{position:absolute;right:64px;top:104px}
+.sitelink:focus-visible,.browser:focus-visible{outline:3px solid var(--lilac);outline-offset:3px}
+body.grid .deck a{pointer-events:none}
+
+/* 전체 화면: 슬라이드만 */
+body.fs{background:#000}
+body.fs .side,body.fs .toolbar,body.fs .shade,body.fs .progress{display:none!important}
+body.fs .stage{left:0!important;transition:none}
+body.fs .deck{top:50%;transition:none}
+body.fs .slide{border:0;border-radius:0;box-shadow:none}
+
+/* 인쇄: 슬라이드만 한 장에 한 쪽씩 */
+@media print{
+  *{-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}
+  html,body{width:1600px;height:auto!important;overflow:visible!important;background:#fff!important}
+  .side,.toolbar,.shade,.progress,.ring{display:none!important}
+  .stage,body.grid .stage,body.noside .stage{position:static!important;display:block!important;padding:0!important;overflow:visible!important}
+  .deck,body.grid .deck{position:static!important;display:block!important;width:1600px!important;height:auto!important;transform:none!important}
+  .deck .slide,body.grid .deck .slide{position:relative!important;inset:auto!important;zoom:1!important;width:1600px!important;height:900px!important;margin:0!important;border:0!important;border-radius:0!important;box-shadow:none!important;opacity:1!important;visibility:visible!important;break-inside:avoid;break-after:page}
+  .deck .slide:last-child{break-after:auto}
+}
+
+/* About Me 프로필 사진 */
+@media print{:root{--grain:linear-gradient(transparent,transparent)}}
+
+/* 한솔교육, SBS Golf */
+.howrow{display:grid;grid-template-columns:auto 1fr;gap:36px;flex:1;min-height:0;align-items:stretch}
+.howgrid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.howc{background:#fff;border:1px solid var(--line);border-radius:14px;padding:24px 26px}
+.howc>i{font-style:normal;font-size:13px;font-weight:700;color:var(--violet)}
+.howc h4{font-size:23px;line-height:1.35;margin:10px 0 8px;letter-spacing:-.02em}
+.howc p{font-size:16.5px;line-height:1.6;color:#4a4d54}
+.cards4.c3{grid-template-columns:repeat(3,1fr)}
+.bar.txtbar b{font-size:21px}
+.bar.txtbar .sitelink{align-self:center;justify-self:end}
+.c3 .card{display:flex;flex-direction:column}
+.c3 .tobe{flex:1}
+.cards2:has(+.hypo){margin-bottom:16px}
+.cards2:has(+.hypo) .cause{display:flex;flex-direction:column;justify-content:center;padding:28px 40px}
+.cards2:has(+.hypo) .cause h4{font-size:32px;margin:12px 0}
+.cards2:has(+.hypo) .cause p{font-size:18px;line-height:1.65}
+
+/* About Me */
+.about{display:grid;grid-template-columns:216px 1fr;gap:52px;align-items:center;margin-bottom:26px}
+.me{text-align:center}
+.me b{display:block;font-size:22px;font-weight:800;letter-spacing:-.02em;margin-top:16px}
+.me span{display:block;font-size:14px;color:var(--mute);margin-top:2px}
+.avatar{display:block;width:196px;height:196px;margin:0 auto;border-radius:50%;object-fit:cover;border:6px solid var(--card);box-shadow:0 0 0 4px var(--violet),0 22px 36px -18px #523ECB80}
+.about .h{font-size:50px}
+.about .lead2{display:grid;grid-template-columns:1fr 1fr;gap:36px;margin-top:20px}
+.about .lead2 p{font-size:16.5px;line-height:1.65;margin:0}
+body.en .about .h{font-size:42px}
+body.en .about .lead2 p{font-size:15px}
+
+/* 기기 목업 */
+.lap{display:block;width:100%;filter:drop-shadow(0 26px 30px #14171f38)}
+.lid{display:block;position:relative;margin:0 6.5%;padding:2.2% 2.2% 2.6%;background:#0b0b0d;border-radius:20px 20px 4px 4px;box-shadow:inset 0 0 0 2px #3a3d45}
+.lid::before{content:"";position:absolute;left:50%;top:0;width:13%;height:16px;margin-left:-6.5%;background:#0b0b0d;border-radius:0 0 8px 8px;z-index:1}
+.lid img,.pcover .lid img{display:block;width:100%;aspect-ratio:16/10;height:auto;object-fit:cover;object-position:top;border-radius:5px;filter:none;transform:none!important}
+.base{display:block;position:relative;height:17px;background:linear-gradient(#d9dce2,#9a9ea8 55%,#5c606a);border-radius:3px 3px 16px 16px}
+.base::before{content:"";position:absolute;left:50%;top:0;width:16%;height:7px;margin-left:-8%;background:#8b8f99;border-radius:0 0 8px 8px}
+.duo,.appshot{margin:0;display:flex;flex-direction:column;justify-content:center;gap:16px;min-height:0}
+.duo figcaption,.appshot figcaption{font-size:13px;color:var(--mute)}
+.duobox{position:relative;width:690px;padding:0 60px 34px 0}
+.ph{position:absolute;right:0;bottom:0;width:176px;padding:7px;background:#0b0b0d;border-radius:28px;box-shadow:inset 0 0 0 2px #3a3d45,0 22px 34px -10px #14171f70}
+.ph::before{content:"";position:absolute;left:50%;top:12px;width:44px;height:11px;margin-left:-22px;background:#0b0b0d;border-radius:99px;z-index:1}
+.ph img{display:block;width:100%;height:auto;border-radius:21px;padding-top:22px;background:#fff}
+.tab{display:block;width:600px;padding:18px;background:#0b0b0d;border-radius:30px;box-shadow:inset 0 0 0 2px #3a3d45,0 30px 44px -18px #14171f70}
+.tab img{display:block;width:100%;height:auto;border-radius:14px}
+.appshot figcaption{display:flex;justify-content:space-between;align-items:center}
+.lap:focus-visible,.ph:focus-visible,.tab:focus-visible{outline:3px solid var(--lilac);outline-offset:4px}
+
+/* 핀덴아이 */
+.closed{display:inline-block;margin-left:12px;padding:4px 12px;border-radius:99px;background:#e4e4e2;color:#4a4d54;font-size:13px;letter-spacing:0}
+.fphones{margin:0;display:flex;gap:24px;align-items:center;padding:0 10px}
+.ph2{position:relative;display:block;padding:8px;background:#0b0b0d;border-radius:32px;box-shadow:inset 0 0 0 2px #3a3d45,0 26px 38px -14px #14171f70}
+.ph2 i{display:block;border-radius:25px;background:url(assets/findenai_mockup.webp) no-repeat}
+.ph2 .f1{width:220px;height:392px;background-size:484px auto;background-position:-1.5px -318px}
+.ph2 .f2{width:220px;height:392px;background-size:468px auto;background-position:-237px -373px}
+.ph2:nth-child(2){margin-top:44px}
+.ph2:nth-child(1){margin-bottom:44px}
+.fcol{display:flex;flex-direction:column;gap:16px;min-height:0}
+.ftwo{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.ftwo .howc p{margin-top:8px}
+.fnums{flex:1;display:grid;grid-template-columns:repeat(3,1fr);gap:16px;min-height:0}
+.fnums .tobe{min-height:0;border-radius:14px;justify-content:flex-end}
+.fnums .tobe .big{font-size:62px}
