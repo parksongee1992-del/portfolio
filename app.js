@@ -198,7 +198,7 @@
     if (!nav) return;
     const group = slides.filter(o => o.dataset.sec === s.dataset.sec && o.querySelector(':scope > .tabs'));
     [...nav.children].forEach((sp, t) => {
-      const target = group.find(o => activeTab(o) === t);
+      const target = group.find(o => o.querySelector(':scope > .tabs').children[t].classList.contains('on'));
       if (!target) { sp.classList.add('off'); return; }
       const to = slides.indexOf(target);
       sp.classList.add('tablink'); sp.setAttribute('role', 'link'); sp.tabIndex = 0;
@@ -268,7 +268,7 @@
     });
     thumbs.querySelectorAll('.thumb').forEach((t, i) => {
       const s = slides[i];
-      t.querySelector('.t').textContent = (lang === 'en' && s.dataset.titleEn) || s.dataset.title || '';
+      [...t.querySelectorAll('.t')].pop().textContent = (lang === 'en' && s.dataset.titleEn) || s.dataset.title || '';
     });
     document.title = lang === 'en' ? 'Songee Park | Service Planner PM Portfolio' : '박송이 포트폴리오 | 서비스 기획 PM';
     document.getElementById('zl').textContent = ZL[lang][zoom];
