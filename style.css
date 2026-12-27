@@ -1599,3 +1599,34 @@ body.en .slide.wallcover .cover-copy{font-size:27px}
 body.en .bax h4{font-size:22px;gap:12px}
 .xp{flex:1;min-height:0;display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:34px}.xp .card{display:flex;flex-direction:column;padding:32px 34px 30px;background:#fff}.xp i{font-style:normal;font-size:17px;font-weight:700;color:#8b8d93}.xp h3{margin:12px 0 14px;font-size:34px;letter-spacing:-.04em}.xp .card p{font-size:19px;line-height:1.6;color:#4a4d54}.xp ul{list-style:none;margin:auto 0 0;padding:0}.xp li{padding:12px 0;border-top:1px solid #e3e4e8;font-size:19px;font-weight:600}
 .xpt{display:grid;grid-template-columns:1fr 1fr 1fr;gap:18px;align-items:center;margin-top:18px;padding:24px 0;border-radius:16px;background:#121212;color:#fff}.xpt>*{padding:0 34px}.xpt b{font-size:24px;letter-spacing:-.03em}.xpt small{display:block;margin-bottom:6px;font-size:15px;color:#a9abb2}.xpt span{font-size:20px;font-weight:600}
+/* 글자 키우기 */
+#deck .foot{font-size:14px;line-height:1.5}#deck .tabs span{font-size:13.5px}#deck .sh .no{font-size:16px}
+#deck .me>span{font-size:16px}#deck .about .lead2 p{font-size:18px;line-height:1.6}#deck .ccard .now{font-size:13.5px}#deck .ccard .role{font-size:16px}#deck .ccard .per{font-size:14.5px}#deck .ccard li{font-size:17.5px;line-height:1.45}#deck .facts dt{font-size:14px}#deck .facts dd{font-size:17px}
+#deck .index small{font-size:16px}#deck .index .tag{font-size:13px}#deck .pcover .eyebrow,#deck .slide .eyebrow.v{font-size:17px}
+#deck .cause>i,#deck .voices li>i,#deck .insights i,#deck .hypo>b,#deck .fcard>i,#deck .howc>i,#deck .sol>i,#deck .flow>i{font-size:15px}#deck .bah i{font-size:15px}#deck .bax em{font-size:16px}
+#deck .dechead span{font-size:14px}#deck .dec .alt{font-size:15.5px;line-height:1.4}#deck .dec p{font-size:18px;line-height:1.5}#deck .dec p.how{font-size:18px}#deck .dec .imp{font-size:18px}
+#deck .dcard s{font-size:16px}#deck .dcard em{font-size:15px}
+#deck .cards4 .asis b,#deck .cards4 .tobe>b{font-size:13.5px}#deck .cards4 .asis span{font-size:17px;line-height:1.45}#deck .cards4 .tobe p{font-size:19px;line-height:1.45}#deck .cards4 .tobe>small{font-size:17px}
+#deck .metric-label{font-size:14px}#deck .bar .pill{font-size:15px}#deck .bar b sub{font-size:16px}#deck .bar small{font-size:15.5px}
+#deck .market>i,#deck .voices h5{font-size:16px}#deck .voices.v3 li>i,#deck .voices.v3 li>b{font-size:17px}
+#deck .axes span{font-size:15px}#deck .quad small{font-size:17px}
+#deck .choice>i{font-size:16px}#deck .choice .old{font-size:16px}#deck .choice .dl{font-size:14px}#deck .choice h5{font-size:22px}#deck .choice>p{font-size:19px;line-height:1.6}#deck .choice>small:not(.old){font-size:17px}
+#deck .chip{font-size:14.5px}#deck .shots i{font-size:15px}#deck .shots p{font-size:16.5px}#deck .timeline i{font-size:14.5px}#deck .timeline p,#deck .timeline small{font-size:18px}#deck .rqc small{font-size:16px}
+#deck .krow p{font-size:16px}#deck .krow b sub{font-size:16px}
+#deck .chart-h em,#deck .barrow span{font-size:15px}#deck .barrow b{font-size:17px}#deck .steps i{font-size:14px}#deck .steps small{font-size:16.5px}#deck .retro>b{font-size:15px}#deck .cover-meta dt{font-size:14px}
+#deck .sp-top dt,#deck .sp-top dt span{font-size:12px}#deck .sp-top dd{font-size:14px}#deck .sp-badge,#deck .sp-eb,#deck .sp-card>h5{font-size:15px}
+#deck .sp-desc li b{font-size:17px}#deck .sp-desc li p{font-size:15px;line-height:1.5}#deck .sp-card table th{font-size:14px}#deck .sp-card table td{font-size:14.5px}#deck .sp-flow li small{font-size:14px}#deck .sp-foot{font-size:13px}
+/* 선 아이콘 */
+#deck article:has(>.ico){position:relative}#deck .ico{position:absolute;top:26px;right:28px;width:46px;height:46px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+#deck .slide[data-title*="회선 상태"] .sp-desc li p{font-size:14.5px;line-height:1.38}#deck .slide[data-title*="회선 상태"] .sp-desc li b{font-size:16px}#deck .slide[data-title*="회선 상태"] .sp-desc li{margin-top:0;margin-bottom:0;padding-top:3px;padding-bottom:3px}
+#deck .ccard li{font-size:17px}
+/* 교체 방법 + 매장 예약 화면 */
+#deck .mg{flex:1;min-height:0;display:grid;grid-template-columns:560px 1fr;gap:18px;margin-top:6px}#deck .mgl{display:grid;grid-template-rows:repeat(4,1fr);gap:12px;min-height:0}
+#deck .mgl .sol{min-height:0;padding:14px 84px 14px 24px;justify-content:center;background:#fff;color:#121212}#deck .mgl .sol:first-child{background:#121212;color:#fff}#deck .mgl .sol>i{font-size:14px;color:#6b6d74}#deck .mgl .sol:first-child>i{color:#b9bbc2}#deck .mgl .sol h4{margin:3px 0 5px;font-size:21px}#deck .mgl .sol p{flex:none;font-size:16px;line-height:1.45;color:#4a4d54}#deck .mgl .sol:first-child p{color:#ffffffd0}#deck .mgl .chip{position:absolute;right:24px;top:16px;background:#fff;color:#121212}#deck .mgl .ico{width:40px;height:40px;top:50%;margin-top:-20px;right:26px}
+#deck .mgr{min-height:0;display:flex;flex-direction:column;padding:20px 22px 0;border-radius:20px;background:var(--grain),var(--board);overflow:hidden}#deck .mgr h3{font-size:22px;letter-spacing:-.03em}#deck .mgr .mgp{margin:5px 0 14px;font-size:16.5px;line-height:1.45;color:#4a4d54}
+#deck .mgr .shots{gap:16px}#deck .mgr .shots article{display:flex;flex-direction:column;gap:12px;padding:0;background:none;border-radius:0;overflow:visible}#deck .mgr .shots article>div{order:-1;align-self:stretch;min-height:122px}#deck .mgr .shots figure{flex:1;align-self:stretch;margin:0 4px;border-radius:14px 14px 0 0}#deck .mgr .shots h4{margin:2px 0 4px;font-size:18.5px}#deck .mgr .shots p{font-size:15.5px;line-height:1.42}
+body.en #deck .ccard li{font-size:15.5px}body.en #deck .mgl .sol p{font-size:15.5px}body.en #deck .mgr .shots p{font-size:15px}
+#deck .mg{grid-template-columns:590px 1fr;margin-bottom:-16px}#deck .mgl{gap:10px}#deck .mgl .sol{padding:8px 82px 8px 24px}#deck .mgl .chip{right:82px;top:14px}#deck .mgl .sol p{line-height:1.4}
+#deck .mgr{padding-bottom:18px}#deck .mgr .shots article{gap:8px}#deck .mgr .shots article>div{min-height:0;flex:0 0 108px}#deck .mgr .shots figure{flex:1;min-height:0;margin:0;border-radius:0;box-shadow:none;background:none;overflow:visible}#deck .mgr .shots img{width:auto;max-width:100%;height:100%;object-fit:contain;object-position:left top;border-radius:10px;box-shadow:0 0 0 1px #12121218}
+#deck .sol:has(>.chip):first-child .ico,#deck .flow.live .ico{stroke:#fff;opacity:1}
+body.en #deck .split:has(~.mg) .h{font-size:35px}
