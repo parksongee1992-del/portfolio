@@ -1510,3 +1510,11 @@ body.en .slide.wallcover .cover-copy{font-size:27px}
 .wallcover .cv-pj{bottom:60px;display:flex;gap:40px;padding:0;list-style:none;font-size:18px;font-weight:550}
 .wallcover .cv-pj li{padding:0;white-space:nowrap}.wallcover .cv-pj li::before{content:none}
 .wallcover .cv-pj small{display:block;font-size:14px;font-weight:600;color:#a2a4aa;margin-bottom:6px}
+.slide.dark.wallend{background:#0c0c0c;color:#fff}
+.wallend .cwall{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.slide.wallend>:not(.cwall){position:absolute;left:64px;margin:0;z-index:1}
+.slide.wallend .mega2{left:60px;top:176px;font-size:100px;line-height:1.1;letter-spacing:-.06em;color:#fff}
+.slide.wallend .cover-copy{top:304px;font-size:34px;color:#fff}
+.slide.wallend .retro{top:404px;width:560px;border-left-color:#fff}
+.wallend .retro b{color:#a2a4aa}.wallend .retro p{color:#d3d5d9;font-size:18px}
+.slide.wallend .cover-meta.right{right:auto;bottom:60px}.wallend .cover-meta dt{color:#a2a4aa}
