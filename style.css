@@ -1945,3 +1945,4 @@ body.en :is(#deck,.mini) .og-top .h{font-size:56px}body.en :is(#deck,.mini) .og-
 
 /* 확장 5단계 */
 :is(#deck,.mini) .flows.f5{grid-template-columns:1fr auto 1fr auto 1fr auto 1fr auto 1fr}:is(#deck,.mini) .flows.f5 h4{font-size:24px}:is(#deck,.mini) .flows.f5 .flow{padding-left:22px;padding-right:20px}
+:is(#deck,.mini) .og-c{grid-template-columns:repeat(3,1fr)}
